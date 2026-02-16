@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS patients (
+  id SERIAL PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  phone TEXT,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS doctors (
+  id SERIAL PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  branch TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS appointments (
+  id SERIAL PRIMARY KEY,
+  patient_id INT NOT NULL REFERENCES patients(id) ON DELETE CASCADE,
+  doctor_id INT NOT NULL REFERENCES doctors(id) ON DELETE CASCADE,
+  appointment_time TIMESTAMP NOT NULL,
+  status TEXT NOT NULL DEFAULT 'ACTIVE'
+);
